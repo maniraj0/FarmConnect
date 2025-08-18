@@ -1,0 +1,33 @@
+📱 FARMCONNECT MOBILE ACCESS
+
+🌐 Your Computer's IP Addresses:
+- Primary: 10.172.87.181
+- Secondary: 172.17.160.1
+
+📲 TO ACCESS ON YOUR PHONE:
+
+1. Connect your phone to the SAME WiFi network as this computer
+
+2. Open browser on your phone and go to:
+   http://10.172.87.181:3000
+
+3. If that doesn't work, try:
+   http://172.17.160.1:3000
+
+4. The app will automatically show "📱 Install FarmConnect App" button
+   - Tap it to install as a mobile app!
+
+✅ FEATURES ON MOBILE:
+- AI Chatbot in Hindi/Telugu/English
+- Real-time Mandi Prices
+- Weather Forecasts
+- Crop Recommendations
+- Farming Tips with Images
+- Works Offline (after install)
+
+🔧 IF NOT WORKING:
+- Make sure both devices are on same WiFi
+- Try turning off Windows Firewall temporarily
+- Restart the servers (npm start)
+
+🎉 ENJOY FARMCONNECT ON YOUR PHONE!

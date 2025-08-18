@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmConnect - Smart Farming Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'farm-green': '#22c55e',
+                        'farm-dark': '#15803d'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-green-100">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-3xl">🌾</span>
+                <h1 class="text-2xl font-bold text-farm-dark">FarmConnect</h1>
+            </div>
+            <a href="#demo" class="bg-farm-green text-white px-6 py-2 rounded-lg hover:bg-farm-dark transition">
+                Try Demo
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-5xl font-bold text-gray-800 mb-6">
+                Smart Farming for <span class="text-farm-green">Modern Farmers</span>
+            </h2>
+            <p class="text-xl text-gray-600 mb-8">
+                AI-powered crop recommendations, real-time market prices, and comprehensive farming solutions in Hindi & Telugu
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#features" class="bg-farm-green text-white px-8 py-3 rounded-lg text-lg hover:bg-farm-dark transition">
+                    Explore Features
+                </a>
+                <a href="#contact" class="border-2 border-farm-green text-farm-green px-8 py-3 rounded-lg text-lg hover:bg-farm-green hover:text-white transition">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12">Key Features</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 rounded-lg shadow-lg">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <h4 class="text-xl font-bold mb-2">AI Crop Suggestions</h4>
+                    <p class="text-gray-600">Get personalized crop recommendations based on soil, weather, and market conditions</p>
+                </div>
+                <div class="text-center p-6 rounded-lg shadow-lg">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h4 class="text-xl font-bold mb-2">Live Market Prices</h4>
+                    <p class="text-gray-600">Real-time mandi prices updated every 30 minutes across 16+ major markets</p>
+                </div>
+                <div class="text-center p-6 rounded-lg shadow-lg">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h4 class="text-xl font-bold mb-2">Multilingual Support</h4>
+                    <p class="text-gray-600">Available in Hindi (हिन्दी) and Telugu (తెలుగు) for better accessibility</p>
+                </div>
+                <div class="text-center p-6 rounded-lg shadow-lg">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h4 class="text-xl font-bold mb-2">Loan Assistance</h4>
+                    <p class="text-gray-600">Easy access to government schemes and loan eligibility checking</p>
+                </div>
+                <div class="text-center p-6 rounded-lg shadow-lg">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h4 class="text-xl font-bold mb-2">Crop Insurance</h4>
+                    <p class="text-gray-600">Premium calculator and claim guidance for crop protection</p>
+                </div>
+                <div class="text-center p-6 rounded-lg shadow-lg">
+                    <div class="text-4xl mb-4">🚜</div>
+                    <h4 class="text-xl font-bold mb-2">Equipment Rental</h4>
+                    <p class="text-gray-600">Affordable tractor and equipment rental with doorstep delivery</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-16 bg-farm-green text-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-12">Impact Statistics</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-4xl font-bold">600M+</div>
+                    <div class="text-lg">Farmers in India</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold">85%</div>
+                    <div class="text-lg">Faster Loan Process</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-bold">35%</div>
+                    <div class="text-lg">Yield Increase</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="py-16 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-8">Try FarmConnect Demo</h3>
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div class="mb-6">
+                    <h4 class="text-xl font-bold mb-4">API Status</h4>
+                    <div id="api-status" class="text-gray-600">Checking...</div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h5 class="font-bold mb-2">Weather API</h5>
+                        <button onclick="testWeather()" class="bg-farm-green text-white px-4 py-2 rounded hover:bg-farm-dark">
+                            Test Weather
+                        </button>
+                        <div id="weather-result" class="mt-2 text-sm"></div>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-2">Market Prices</h5>
+                        <button onclick="testPrices()" class="bg-farm-green text-white px-4 py-2 rounded hover:bg-farm-dark">
+                            Test Prices
+                        </button>
+                        <div id="prices-result" class="mt-2 text-sm"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h3 class="text-3xl font-bold mb-8">Get In Touch</h3>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Contact Information</h4>
+                    <p class="mb-2">📧 kundan95705@gmail.com</p>
+                    <p class="mb-2">📱 +91 8603350873</p>
+                    <p>🌐 www.farmconnect.com</p>
+                </div>
+                <div>
+                    <h4 class="text-xl font-bold mb-4">Quick Links</h4>
+                    <div class="space-y-2">
+                        <a href="http://localhost:3000" class="block text-farm-green hover:text-farm-dark">Full Application</a>
+                        <a href="http://localhost:5000/api/health" class="block text-farm-green hover:text-farm-dark">API Health</a>
+                        <a href="#" class="block text-farm-green hover:text-farm-dark">Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p>&copy; 2024 FarmConnect. Made with ❤️ for farmers.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check API status
+        async function checkAPI() {
+            try {
+                const response = await fetch('http://localhost:5000/api/health');
+                const data = await response.json();
+                document.getElementById('api-status').innerHTML = 
+                    `<span class="text-green-600">✅ API Online - ${data.message}</span>`;
+            } catch (error) {
+                document.getElementById('api-status').innerHTML = 
+                    `<span class="text-red-600">❌ API Offline</span>`;
+            }
+        }
+
+        async function testWeather() {
+            try {
+                const response = await fetch('http://localhost:5000/api/weather?city=Delhi');
+                const data = await response.json();
+                document.getElementById('weather-result').innerHTML = 
+                    `${data.city}: ${data.temperature}°C, ${data.humidity}% humidity`;
+            } catch (error) {
+                document.getElementById('weather-result').innerHTML = 'Error loading weather';
+            }
+        }
+
+        async function testPrices() {
+            try {
+                const response = await fetch('http://localhost:5000/api/mandi/prices');
+                const data = await response.json();
+                document.getElementById('prices-result').innerHTML = 
+                    `${data.count} crops loaded - Wheat: ₹${data.prices[0].price}`;
+            } catch (error) {
+                document.getElementById('prices-result').innerHTML = 'Error loading prices';
+            }
+        }
+
+        // Check API on load
+        checkAPI();
+    </script>
+</body>
+</html>
