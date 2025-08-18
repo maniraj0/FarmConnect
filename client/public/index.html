@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#16a34a" />
+    <meta name="description" content="FarmConnect - AI-powered farming platform with multilingual chatbot, real-time market prices, and expert guidance" />
+    <meta name="keywords" content="farming, agriculture, AI, chatbot, mandi prices, weather, crops, hindi, telugu" />
+    <meta name="author" content="FarmConnect Team" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="FarmConnect" />
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="%PUBLIC_URL%/logo192.png" />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://api.openweathermap.org" />
+    
+    <title>🌾 FarmConnect - Smart Farming Platform</title>
+  </head>
+  <body>
+    <noscript>
+      <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h2>🌾 FarmConnect</h2>
+        <p>You need to enable JavaScript to run this farming app.</p>
+        <p>कृपया JavaScript सक्षम करें। / దయచేసి JavaScript ని ప్రారంభించండి।</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    
+    <!-- Install PWA prompt -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+      
+      // PWA install prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show install button after 3 seconds
+        setTimeout(() => {
+          const installBtn = document.createElement('div');
+          installBtn.innerHTML = '📱 Install FarmConnect App';
+          installBtn.style.cssText = `
+            position: fixed; bottom: 100px; right: 20px; z-index: 1000;
+            background: #16a34a; color: white; padding: 12px 20px;
+            border-radius: 25px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 14px;
+            animation: pulse 2s infinite;
+          `;
+          
+          installBtn.onclick = () => {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+              if (choiceResult.outcome === 'accepted') {
+                console.log('User accepted the install prompt');
+              }
+              deferredPrompt = null;
+              installBtn.remove();
+            });
+          };
+          
+          document.body.appendChild(installBtn);
+          
+          // Auto-hide after 10 seconds
+          setTimeout(() => {
+            if (installBtn.parentNode) {
+              installBtn.remove();
+            }
+          }, 10000);
+        }, 3000);
+      });
+    </script>
+    
+    <style>
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  </body>
+</html>
