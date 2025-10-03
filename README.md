@@ -19,7 +19,7 @@ npm start
 ```
 
 ## 🌐 Live Demo
-- **Landing Page**: Open `landing.html` in browser
+- **Landing Page**: Open `loading.html` in browser
 - **Full App**: http://localhost:3000
 - **API**: http://localhost:5000/api/health
 
